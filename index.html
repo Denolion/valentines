@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Millicent Cheptoo ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom, #ff5f9e, #ff8dc7);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+  opacity: 0.7;
+}
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Sections */
+section {
+  padding: 50px 15px;
+  display: none; /* Initially hidden */
+}
+section.active {
+  display: block;
+}
+
+/* Buttons */
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+#yesBtn {
+  background: white;
+  color: #ff2f75;
+}
+#noBtn {
+  background: #ff2f75;
+  color: white;
+  position: fixed;
+}
+
+/* Gallery */
+.gallery img {
+  width: 90%;
+  max-width: 320px;
+  border-radius: 15px;
+  margin: 10px;
+}
+
+/* Video */
+video {
+  width: 90%;
+  max-width: 350px;
+  border-radius: 15px;
+  margin-top: 15px;
+}
+
+/* Countdown */
+#countdown {
+  font-size: 18px;
+  margin-top: 15px;
+}
+
+/* Popup */
+#popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.popup-content {
+  background: white;
+  color: #ff2f75;
+  padding: 25px;
+  border-radius: 20px;
+  width: 85%;
+  max-width: 350px;
+}
+.popup-content button {
+  margin-top: 15px;
+  background: #ff2f75;
+  color: white;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  h1 { font-size: 2em; }
+  h2 { font-size: 1.4em; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop id="bgMusic">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Floating hearts -->
+<script>
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+
+<!-- Popup message -->
+<div id="popup">
+  <div class="popup-content">
+    <h2>My Love 💖</h2>
+    <p>
+      Millicent, I made this just for you. Every line, memory, and beat of this song
+      is a reflection of how much you mean to me ❤️
+    </p>
+    <button onclick="closePopup()">Aww ❤️</button>
+  </div>
+</div>
+
+<script>
+function closePopup() { document.getElementById('popup').style.display = 'none'; }
+window.onload = () => setTimeout(() => document.getElementById('popup').style.display='flex', 1000);
+</script>
+
+<!-- SECTION 1: Home -->
+<section id="home" class="active">
+  <h1>Millicent Cheptoo ❤️</h1>
+  <h2>Will you be my Valentine?</h2>
+  <div style="margin-top:50px; position: relative; height:120px;">
+    <button id="yesBtn" onclick="nextSection('letter')">YES 💖</button>
+    <button id="noBtn">NO 🙈</button>
+  </div>
+  <div id="countdown"></div>
+</section>
+
+<!-- SECTION 2: Love Letter -->
+<section id="letter">
+  <h2>My Love Letter To You 💌</h2>
+  <p>
+    Babe, from the moment you came into my life, everything changed in the most beautiful way.  
+    Your smile brightens even my darkest days, your laughter is my favorite melody, and your presence fills my heart with peace I never knew I could feel.  
+    I think of you in quiet moments, and even in the busiest hours, my mind always drifts to you.  
+
+    Every little thing you do , the way you talk, the way you care, the way you simply exist — reminds me how lucky I am.  
+    You are my best friend, my confidante, my joy, and the person I dream of sharing every tomorrow with.  
+
+    I want to be there for you through every challenge, to celebrate every success, and to make every day we spend together special.  
+    Loving you feels effortless and natural, as if my heart always knew it belonged to you.  
+
+    I choose you today, tomorrow, and for all the days after that.  
+    I am yours completely, now and always. 💖
+    Loving you feels natural, effortless, and right.
+    You are my favorite thought, my calm, my happiness.
+    With you, love feels like home.
+  </p>
+  <button onclick="nextSection('photos')">Next →</button>
+</section>
+
+<!-- SECTION 3: Photos -->
+<section id="photos">
+  <h2>Our Beautiful Memories 📸</h2>
+  <div class="gallery">
+    <img src="milly1.jpg">
+    <img src="milly2.jpg">
+    <img src="milly3.jpg">
+  </div>
+  <button onclick="nextSection('clip')">Next →</button>
+</section>
+
+<!-- SECTION 4: Hug Clip -->
+<section id="clip">
+  <h2>Remember This Moment? 💕</h2>
+  <video controls>
+    <source src="hug.mp4" type="video/mp4">
+  </video>
+  <button onclick="nextSection('song')">Next →</button>
+</section>
+
+<!-- SECTION 5: Song -->
+<section id="song">
+  <h2>For You, My Love 🎶</h2>
+  <audio controls autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+  <button onclick="nextSection('location')">Next →</button>
+</section>
+
+<!-- SECTION 6: Location -->
+<section id="location">
+  <h2>Our Valentine Date 📍</h2>
+  <p>
+    I’ve made a special reservation for us 💕 <br><br>
+    <strong>Haven Stay</strong><br>
+    14th February — Just you and me ✨
+  </p>
+  <button onclick="nextSection('final')">Next →</button>
+</section>
+
+<!-- SECTION 7: Final -->
+<section id="final">
+  <h2>Forever Yours ❤️</h2>
+  <p>
+    I can’t wait to celebrate love with you. 💖
+  </p>
+</section>
+
+<script>
+/* SECTION NAVIGATION */
+function nextSection(id) {
+  const sections = document.querySelectorAll('section');
+  sections.forEach(sec => sec.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* YES button continuous growth */
+let scale = 1;
+const yesBtn = document.getElementById('yesBtn');
+setInterval(() => {
+  scale += 0.005;
+  yesBtn.style.transform = `scale(${scale})`;
+}, 30);
+
+/* NO button continuous random motion */
+const noBtn = document.getElementById('noBtn');
+setInterval(() => {
+  const x = Math.random() * (window.innerWidth - 80); // leave margin
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}, 500);
+
+/* Countdown */
+const valentineDate = new Date("Feb 14, 2026 00:00:00").getTime();
+setInterval(() => {
+  const now = new Date().getTime();
+  const d = valentineDate - now;
+  const days = Math.floor(d / (1000*60*60*24));
+  const hours = Math.floor((d % (1000*60*60*24)) / (1000*60*60));
+  const minutes = Math.floor((d % (1000*60*60)) / (1000*60));
+  const seconds = Math.floor((d % (1000*60)) / 1000);
+  document.getElementById('countdown').innerHTML = `⏳ ${days}d ${hours}h ${minutes}m ${seconds}s to Valentine’s Day`;
+}, 1000);
+</script>
+
+</body>
+</html>
